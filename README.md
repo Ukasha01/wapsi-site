@@ -1,34 +1,51 @@
-# Wapsi — Official Website
+# Wapsi — Website redesign (UX v2)
 
-A responsive static landing page for Wapsi, an AI Operational Intelligence System for E-commerce.
+A responsive, static website for Wapsi, an AI Operational Intelligence System for E-commerce.
 
-## Deploy on Netlify
+## Preview locally
 
-This is a plain HTML/CSS/JavaScript website. There is no build command and no backend.
+Run a static server from this directory:
 
-1. Import the public GitHub repository `Ukasha01/wapsi-site` into Netlify.
-2. Set the base directory to the repository root.
-3. Leave the build command empty.
-4. Set the publish directory to `.`.
-5. Deploy.
+```bash
+python -m http.server 8000
+```
 
-The existing `styles.css` contains the Wapsi visual system. The JavaScript for mobile navigation and scroll reveals is embedded in `index.html` so the site has no dependency on an extra script file.
+Open `http://localhost:8000`.
+
+## Netlify deployment
+
+This is a static HTML/CSS/JavaScript site. It has no build command or backend.
+
+- Base directory: repository root
+- Build command: leave empty
+- Publish directory: `.`
+
+The `netlify.toml` file sets the publish directory.
+
+## Included authentic Wapsi visuals
+
+- `assets/whatsapp-confirm.webp` — WhatsApp order message from Wapsi development material; name/address details blurred.
+- `assets/location-pin-flow.webp` — Wapsi location-pin flow; address details blurred.
+- `assets/carousel-ai-reply.webp` — Wapsi customer-reply example extracted from the supplied carousel.
+- `assets/dashboard-review-redacted.webp` — Wapsi decision table screenshot; address column blurred.
+- `assets/address-query-example.webp` — address-enrichment visual from the Wapsi presentation.
+- `assets/wapsi-symbol.webp` — crop of the supplied Wapsi brand artwork; no recolouring.
+
+- `assets/founder-ukasha.webp` — founder portrait supplied by the founder.
 
 ## Content accuracy
 
 - Wapsi is inviting pilot merchants; it is not yet processing external merchants' live orders.
-- Product interface visuals and sample order records are illustrative, not live merchant data.
-- Shopify integration is working in testing. WooCommerce is partial; customer replies do not currently sync back.
-- No courier integration or guaranteed RTO reduction is claimed.
-- The WebX returned-parcel reason split is attributed to *The Untold Story Behind Returned Parcels*, page 5. Its overall 25% return-rate figure is explicitly illustrative; the supplied document does not specify the underlying sample size or reference period. These figures are not Wapsi results or a nationwide benchmark.
-- No founder photograph was supplied, so the founder section uses initials rather than a fabricated portrait.
-
-## Brand
-
-The site uses Wapsi's dark, orange and green direction: `#0E0E0E`, `#1E1E20`, `#F5821F`, `#8CBF2F`, white and muted grey.
+- Shopify is working in testing. WooCommerce remains partial; customer replies do not sync back.
+- Address interpretation, location evidence, WhatsApp flows and dashboard are working in testing.
+- Direct courier integrations are not developed.
+- No guarantee of RTO reduction or production accuracy is claimed.
+- WebX return reason shares and the hypothetical cost example are exposed with source and assumption details in the page's expandable methodology disclosures. They are not Wapsi results or a national benchmark.
 
 ## Contact
 
 - Email: ukasha.ghufran257@gmail.com
 - LinkedIn: https://www.linkedin.com/in/ukasha12
 - Pilot WhatsApp: +92 328 3376469
+
+- `assets/wapsi-logo-mark.png` — high-resolution transparent brand emblem.
