@@ -1,38 +1,34 @@
 # Wapsi — Official Website
 
-A responsive, static landing website for Wapsi, an AI Operational Intelligence System for E-commerce.
-
-## Preview locally
-
-Open `index.html` directly, or run:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+A responsive static landing page for Wapsi, an AI Operational Intelligence System for E-commerce.
 
 ## Deploy on Netlify
 
-Connect this repository to Netlify. The project uses a static publish directory and needs no backend or database. Deployment instructions will be documented in the repository once the source files are in place.
+This is a plain HTML/CSS/JavaScript website. There is no build command and no backend.
 
-## Project files
+1. Import the public GitHub repository `Ukasha01/wapsi-site` into Netlify.
+2. Set the base directory to the repository root.
+3. Leave the build command empty.
+4. Set the publish directory to `.`.
+5. Deploy.
 
-- `index.html` — page content, metadata and structured data.
-- `styles.css` — responsive styles and Wapsi visual identity.
-- `script.js` — mobile navigation and progressive scroll-reveal effects.
-- `assets/wapsi-mark.webp` — Wapsi parcel/return-arrows mark from the supplied presentation.
-- `assets/favicon.png` — favicon.
-- `assets/og-wapsi.webp` — social sharing image.
+The existing `styles.css` contains the Wapsi visual system. The JavaScript for mobile navigation and scroll reveals is embedded in `index.html` so the site has no dependency on an extra script file.
 
-## Content and accuracy notes
+## Content accuracy
 
-- Wapsi is currently being tested and inviting pilot merchants; it is not processing external merchants' live orders.
-- Product UI mockups use sample information and are labelled illustrative.
-- The WebX returned-parcel breakdown is attributed to its presentation. The supplied slide does not specify the underlying sample size or period. Its overall 25% return-rate figure is explicitly illustrative.
-- No courier integrations or guaranteed RTO reductions are claimed.
-- Replace the founder monogram with an approved founder photograph when one is supplied.
+- Wapsi is inviting pilot merchants; it is not yet processing external merchants' live orders.
+- Product interface visuals and sample order records are illustrative, not live merchant data.
+- Shopify integration is working in testing. WooCommerce is partial; customer replies do not currently sync back.
+- No courier integration or guaranteed RTO reduction is claimed.
+- The WebX returned-parcel reason split is attributed to *The Untold Story Behind Returned Parcels*, page 5. Its overall 25% return-rate figure is explicitly illustrative; the supplied document does not specify the underlying sample size or reference period. These figures are not Wapsi results or a nationwide benchmark.
+- No founder photograph was supplied, so the founder section uses initials rather than a fabricated portrait.
+
+## Brand
+
+The site uses Wapsi's dark, orange and green direction: `#0E0E0E`, `#1E1E20`, `#F5821F`, `#8CBF2F`, white and muted grey.
 
 ## Contact
 
-The pilot buttons open WhatsApp with the approved request message. Email and LinkedIn links are included in the footer.
+- Email: ukasha.ghufran257@gmail.com
+- LinkedIn: https://www.linkedin.com/in/ukasha12
+- Pilot WhatsApp: +92 328 3376469
