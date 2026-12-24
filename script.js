@@ -1,4 +1,6 @@
 (() => {
+  'use strict';
+  document.documentElement.classList.add('js');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,6 +10,9 @@
   const menu = $('.menu'), nav = $('#links');
   const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
   menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  const closeOutside = e => { if (!e.target.closest(".header")) setMenu(false); };
+  document.addEventListener("focusin", closeOutside);
+  document.addEventListener("click", closeOutside);
   nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
 
@@ -16,13 +21,14 @@
   let queued = false;
   const onScroll = () => {
     queued = false;
+    syncJourney();
     const max = document.documentElement.scrollHeight - innerHeight;
     $('.progress').style.setProperty('--p', max > 0 ? scrollY / max : 0);
     header.classList.toggle('scrolled', scrollY > 8);
     if (!calm && fine && scrollY < innerHeight) scene.style.setProperty('--par', `${(scrollY * .06).toFixed(1)}px`);
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
+  requestAnimationFrame(onScroll);
 
   // Reveal once, and mark the current nav section
   const reveal = $$('.reveal');
@@ -51,6 +57,7 @@
     hero.addEventListener('pointerleave', () => { scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
     const journeyPanel = $('.journey-pin');
     journeyPanel.addEventListener('pointermove', e => {
+      if (!journeyPanel.parentElement.classList.contains("pinned")) return;
       const r=journeyPanel.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
       journeyPanel.style.setProperty('--stage-ry', (x*2.4).toFixed(2)+'deg');
       journeyPanel.style.setProperty('--stage-rx', (-y*1.6).toFixed(2)+'deg');
@@ -68,84 +75,108 @@
     });
   }
 
-  // Order journey tabs
-  const tabs = $$('[role=tab]'), stages = $$('.stage'), prev = $('#prev'), next = $('#next');
-  const journeySection = $('.journey'), journeyPin = $('.journey-pin');
-  let step = 0, journeyJumping = false, jumpTimer;
-  const show = (i, focus) => {
+  // A single stage index drives the rail, panels and controls. Playback is opt-in.
+  const tabs = $$('[role=tab]'), stages = $$('.stage');
+  const prev = $('#prev'), next = $('#next'), auto = $('#auto');
+  const journey = $('.journey'), pin = $('.journey-pin');
+  const last = tabs.length - 1;
+  let step = 0, timer, distance = 0, inset = 0;
+  const pause = () => {
+    clearTimeout(timer);
+    timer = null;
+    auto.textContent = 'Play';
+  };
+  const show = i => {
     step = (i + tabs.length) % tabs.length;
-    tabs.forEach((t, n) => {
-      t.setAttribute('aria-selected', String(n === step));
-      t.tabIndex = n === step ? 0 : -1;
-      t.classList.toggle('done', n < step);
+    tabs.forEach((tab, n) => {
+      tab.setAttribute('aria-selected', String(n === step));
+      tab.tabIndex = n === step ? 0 : -1;
+      tab.classList.toggle('done', n < step);
       stages[n].classList.toggle('on', n === step);
     });
-    if (focus) tabs[step].focus();
-    $('.tabs').style.setProperty('--step', step / (tabs.length - 1));
+    $('.tabs').style.setProperty('--step', step / last);
     prev.disabled = step === 0;
-    next.textContent = step === tabs.length - 1 ? 'Start again' : 'Next stage';
+    next.textContent = step === last ? 'Start again' : 'Next stage';
+    if (step === last) pause();
   };
-  const jumpToStage = i => {
-    const distance = journeySection.offsetHeight - journeyPin.offsetHeight;
-    if (distance <= 0) return;
-    journeyJumping = true;
-    window.scrollTo({top: journeySection.offsetTop + distance * (i / (tabs.length - 1)), behavior: calm ? 'auto' : 'smooth'});
-    clearTimeout(jumpTimer);
-    jumpTimer = setTimeout(() => { journeyJumping = false; }, calm ? 80 : 1000);
+  const origin = () => journey.getBoundingClientRect().top + scrollY - inset;
+  const select = i => {
+    show(i);
+    // Moving between pinned positions leaves the panel visually stationary.
+    if (distance) scrollTo({top: origin() + distance * step / last, behavior: 'instant'});
   };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { playing = false; show(i); jumpToStage(i); });
-    t.addEventListener('keydown', e => {
-      const to = { ArrowRight: step + 1, ArrowDown: step + 1, ArrowLeft: step - 1, ArrowUp: step - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  const manual = i => { pause(); select(i); };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => manual(i));
+    tab.addEventListener('keydown', e => {
+      const to = {ArrowRight: i+1, ArrowDown: i+1, ArrowLeft: i-1, ArrowUp: i-1, Home: 0, End: last}[e.key];
       if (to === undefined) return;
-      e.preventDefault(); show(to, true); jumpToStage(step);
+      e.preventDefault();
+      manual(to);
+      tabs[step].focus({preventScroll: true});
     });
   });
-  prev.addEventListener('click', () => { playing = false; show(step - 1); jumpToStage(step); });
-  next.addEventListener('click', () => { playing = false; show(step + 1); jumpToStage(step); });
+  prev.addEventListener('click', () => manual(step-1));
+  next.addEventListener('click', () => manual(step+1));
   show(0);
 
-  // Scroll progress controls the six stages.
-  let scrollQueued = false;
-  const syncJourneyToScroll = () => {
-    scrollQueued = false;
-    if (journeyJumping || !journeySection || !journeyPin) return;
-    const distance = journeySection.offsetHeight - journeyPin.offsetHeight;
-    if (distance <= 0) return;
-    const progress = (scrollY - journeySection.offsetTop) / distance;
-    if (progress >= 0 && progress <= 1) {
-      const target = Math.round(progress * (tabs.length - 1));
-      if (target !== step) { playing = false; auto.textContent = 'Play'; show(target); }
-    }
-  };
-  addEventListener('scroll', () => {
-    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(syncJourneyToScroll); }
-  }, {passive:true});
-  addEventListener('wheel', () => {
-    if (playing) { playing = false; auto.textContent = 'Auto: off'; clearTimeout(timer); }
-  }, {passive:true});
+  function syncJourney() {
+    if (!distance) return;
+    const progress = Math.max(0, Math.min(1, (scrollY - origin()) / distance));
+    const target = Math.round(progress * last);
+    if (target !== step) { pause(); show(target); }
+  }
+  const desktop = matchMedia('(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  function measure() {
+    const height = pin.offsetHeight;
+    const fits = desktop.matches && height + 104 <= innerHeight;
+    inset = Math.round((innerHeight + header.offsetHeight - height) / 2);
+    journey.style.setProperty('--pin-top', inset + 'px');
+    journey.classList.toggle('pinned', fits);
+    distance = fits ? journey.offsetHeight - height : 0;
+    syncJourney();
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(pin);
+  addEventListener('resize', measure);
+  desktop.addEventListener('change', measure);
+  measure();
 
-  // Auto-advance while the journey is on screen; waits while the pointer or keyboard is on it
-  const auto = $('#auto'), journey = $('.stages').parentElement;
-  let playing = !calm, seen = false, hover = false, timer;
-  const schedule = () => {
-    clearTimeout(timer);
-    auto.textContent = playing ? 'Pause' : 'Play';
-    if (playing && seen && !hover && !box_open()) timer = setTimeout(() => { show(step + 1); schedule(); }, 4000);
-  };
-  const box_open = () => document.querySelector('.box').open;
-  auto.addEventListener('click', () => { playing = !playing; if(playing) manualJourney=false; schedule(); });
-  [...tabs, prev, next].forEach(b => b.addEventListener('click', schedule));
-  $('.stages').addEventListener('pointerenter', () => { hover = true; schedule(); });
-  $('.stages').addEventListener('pointerleave', () => { hover = false; schedule(); });
-  document.querySelector('.box').addEventListener('close', schedule);
-  $('.stages').addEventListener('click', () => clearTimeout(timer));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; schedule(); }, { threshold: .4 }).observe($('.stages'));
+  function play() {
+    auto.textContent = 'Pause';
+    timer = setTimeout(() => {
+  'use strict';
+  document.documentElement.classList.add('js');
+      select(step+1);
+      if (step < last) play();
+    }, 4500);
+  }
+  auto.addEventListener('click', () => {
+    if (timer) return pause();
+    if (step === last) select(0);
+    else if (distance) select(step);
+    play();
+  });
+  pin.addEventListener('focusin', e => { if (e.target !== auto) pause(); });
+  document.addEventListener('visibilitychange', pause);
+  addEventListener('wheel', pause, {passive:true});
+  addEventListener('touchmove', pause, {passive:true});
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pause();
+    }).observe(pin);
+  }
 
   // Decision states highlight their rows in the test table
   const states = $$('.d'), rows = $$('.row-hl');
   const pick = btn => {
     const on = btn.dataset.rows.split(',').filter(Boolean);
+    const summaries = {
+      '0,2': '2 matches · Low risk, scores 13 and 12. Both addresses passed the checks.',
+      '3,4': '2 matches · Missing doorstep details (55) and a potential duplicate (60).',
+      '1': '1 match · Pindi Sultan Pur, rejected for a city mismatch (92).',
+      '': 'No manual review orders in this sample.'
+    };
+    $('#matches').textContent = summaries[btn.dataset.rows];
     states.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     rows.forEach(r => r.classList.toggle('on', on.includes(r.dataset.row)));
   };
@@ -172,9 +203,10 @@
     note.textContent = b.dataset.caption;
     setZoom(false);
   };
-  const setZoom = on => { box.classList.toggle('zoom', on); zoom.setAttribute('aria-pressed', String(on)); zoom.textContent = on ? 'Fit to screen' : 'Actual size'; };
+  const setZoom = on => { $('.box-view').scrollTo(0, 0); box.classList.toggle('zoom', on); zoom.setAttribute('aria-pressed', String(on)); zoom.textContent = on ? 'Fit to screen' : 'Actual size'; };
   const go = d => { at = (at + d + unique.length) % unique.length; paint(); };
   $$('[data-shot]').forEach(b => b.addEventListener('click', () => {
+    pause();
     at = unique.findIndex(u => u.dataset.shot === b.dataset.shot);
     paint(); box.showModal();
   }));

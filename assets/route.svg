@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 510" fill="none">
+ <defs>
+  <radialGradient id="fade"><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edge"><ellipse cx="330" cy="273" rx="355" ry="242" fill="url(#fade)"/></mask>
+  <linearGradient id="roof" x2=".4" y2="1"><stop stop-color="#404144"/><stop offset="1" stop-color="#26272b"/></linearGradient>
+  <linearGradient id="amber" x2=".7" y2="1"><stop stop-color="#ffcc71"/><stop offset=".48" stop-color="#ff912a"/><stop offset="1" stop-color="#ed5607"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+  <g id="block" stroke="#525254" stroke-width=".8" stroke-linejoin="round">
+   <path fill="#171719" d="M0 0l40 20v19L0 19z"/>
+   <path fill="#202124" d="M40 20L67 6v19L40 39z"/>
+   <path fill="url(#roof)" d="M0 0l27-14L67 6 40 20Z"/>
+  </g>
+  <pattern id="city" width="220" height="110" patternUnits="userSpaceOnUse" x="13" y="4">
+   <path stroke="#444448" stroke-width="2" d="M0 0l220 110M0 110L220 0"/>
+   <path stroke="#343437" d="M0 55L110 0M110 110l110-55M0 55l110 55M110 0l110 55"/>
+   <use href="#block" transform="translate(-32 44) scale(.96 .79)"/>
+   <use href="#block" transform="translate(188 44) scale(.96 .79)"/>
+   <use href="#block" transform="translate(12 23) scale(.63 .48)"/>
+   <use href="#block" transform="translate(44 12) scale(.72 .75)"/>
+   <use href="#block" transform="translate(75 45) scale(1 .65)"/>
+   <use href="#block" transform="translate(121 15) scale(.92 .87)"/>
+   <use href="#block" transform="translate(33 70) scale(.86 .67)"/>
+   <use href="#block" transform="translate(121 82) scale(.5 .62)"/>
+   <use href="#block" transform="translate(147 71) scale(.55 .6)"/>
+   <use href="#block" transform="translate(85 90) scale(.62 .48)"/>
+  </pattern>
+  <path id="road" d="M123 334l110-55 110 55 110-55-110-55 110-55"/>
+ </defs>
+ <g mask="url(#edge)">
+  <rect width="660" height="510" fill="#171719"/>
+  <rect width="660" height="510" fill="url(#city)"/>
+ </g>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <use href="#road" stroke="#ff6b00" stroke-width="16" filter="url(#glow)"/>
+  <use href="#road" stroke="#a03b00" stroke-width="8"/>
+  <use href="#road" stroke="#ff9126" stroke-width="5"/>
+  <use href="#road" stroke="#ffd98b" stroke-width="1.6"/>
+ </g>
+ <ellipse cx="123" cy="334" rx="37" ry="19" fill="#9fda20" opacity=".5" filter="url(#glow)"/>
+ <ellipse cx="123" cy="334" rx="32" ry="16" stroke="#b3e649"/>
+ <ellipse cx="123" cy="334" rx="17" ry="9" fill="#97ca32" stroke="#d4fe87" stroke-width="3"/>
+ <g transform="translate(453 169)">
+  <ellipse rx="62" ry="28" fill="#ff7300" opacity=".55" filter="url(#glow)"/>
+  <ellipse rx="63" ry="30" stroke="#ff8c32" opacity=".5"/>
+  <ellipse rx="43" ry="20" stroke="#ff952e" stroke-width="2"/>
+  <ellipse rx="22" ry="10" fill="#ffc262"/>
+  <path fill="#ad420c" d="M0 0Q-56-64-56-91a56 56 0 0 1 112 0Q56-64 0 0"/>
+  <path fill="url(#amber)" stroke="#ffba61" stroke-width="2" d="M0 0Q-50-66-50-93a52 52 0 1 1 104 0Q54-64 0 0"/>
+  <circle cx="2" cy="-94" r="29" fill="#231912" stroke="#ffbc6f" stroke-width="3"/>
+  <path fill="#ffa447" d="M-15-102l17-9 17 9-17 9zm0 4 15 8v17l-15-9zm34 0L4-90v17l15-9z"/>
+ </g>
+</svg>
