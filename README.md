@@ -1,56 +1,29 @@
-# Wapsi — Website redesign (UX v2)
+# Wapsi website
 
-A responsive, static website for Wapsi, an AI Operational Intelligence System for E-commerce.
-
-## Preview locally
-
-Run a static server from this directory:
+One-page static site (HTML, CSS, JavaScript). No build step, no dependencies, no backend.
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000   # preview at http://localhost:8000
+python3 tools/check.py        # broken links, missing files, caption register
 ```
 
-Open `http://localhost:8000`.
+## Editing
 
-## Netlify deployment
+| Change | Where |
+|---|---|
+| Text | `index.html` |
+| Colours and spacing | tokens at the top of `styles.css` |
+| Logo | replace `assets/brand/wapsi-emblem.webp` and `wapsi-wordmark.webp`, then update their `width`/`height` |
+| Screenshots | replace the file and its `-small` version in `assets/screens/`, then update `assets/screens.json`, its `alt`, `width`, `height` and `data-caption` in `index.html`, and `SCREENSHOTS.md` |
+| Founder photo | `assets/founder-ukasha.webp` |
+| Site address | search for `wapsi-site.netlify.app` in `index.html`, `robots.txt`, `sitemap.xml` |
 
-This is a static HTML/CSS/JavaScript site. It has no build command or backend.
+If the decision-table screenshot changes, update the row positions (`.row-hl` in `index.html`, height in `styles.css`) and the `data-rows` values.
 
-- Base directory: repository root
-- Build command: leave empty
-- Publish directory: `.`
+## Deployment
 
-The `netlify.toml` file sets the publish directory.
+**Netlify:** publish directory `.`, no build command. Add `[skip netlify]` to a commit message to stop that commit using a deploy.
 
-## Included authentic Wapsi visuals
+**Cloudflare Pages:** connect the repository, framework preset "None", leave the build command empty, output directory `/`. `_headers` is read by both hosts.
 
-- `assets/whatsapp-confirm.webp` — original WhatsApp order-confirmation screenshot from a Wapsi test order.
-- `assets/address-query-example.webp` — original landmark-only address clarification conversation.
-- `assets/carousel-ai-reply.webp` — original address-completeness message for a test address.
-- `assets/location-pin-flow.webp` — original rural-address clarification conversation.
-- `assets/dashboard-review-redacted.webp` — original merchant decision-table screenshot from test and historical orders.
-
-The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes.
-- `assets/wapsi-symbol.webp` — crop of the supplied Wapsi brand artwork; no recolouring.
-
-- `assets/founder-ukasha.webp` — founder portrait supplied by the founder.
-
-## Content accuracy
-
-- Wapsi is inviting pilot merchants; it is not yet processing external merchants' live orders.
-- Shopify is working in testing. WooCommerce remains partial; customer replies do not sync back.
-- Address interpretation, location evidence, WhatsApp flows and dashboard are working in testing.
-- Direct courier integrations are not developed.
-- No guarantee of RTO reduction or production accuracy is claimed.
-- WebX return reason shares and the hypothetical cost example are exposed with source and assumption details in the page's expandable methodology disclosures. They are not Wapsi results or a national benchmark.
-
-## Contact
-
-- Email: ukasha.ghufran257@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ukasha12
-- Pilot WhatsApp: +92 328 3376469
-
-- `assets/wapsi-logo-mark.png` — high-resolution transparent brand emblem.
-
-
-The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes. Any separate return-cost models on the site are illustrative calculations, not actual customer savings.
+See `CONTENT-NOTES.md` before changing any claim.

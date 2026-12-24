@@ -1,0 +1,58 @@
+{
+  "order-confirmation": {
+    "file": "assets/screens/order-confirmation.webp",
+    "width": 1629,
+    "height": 1707,
+    "alt": "WhatsApp order confirmation showing a test order for earphones, a full Islamabad address for Faisal Masjid, and Confirm and Cancel buttons",
+    "caption": "Order confirmation on a test order. The customer typed “faisal masjid”; Wapsi proposed the fuller address, and the customer still has to confirm it.",
+    "label": "Proposes the address, waits for a yes"
+  },
+  "location-request": {
+    "file": "assets/screens/location-request.webp",
+    "width": 1059,
+    "height": 1964,
+    "alt": "WhatsApp message in Roman Urdu saying DHA Phase 4 is mentioned but house and street numbers are missing, with Share Location, Sahi Address and Cancel buttons",
+    "caption": "Clarification on a test order: the area is known, the doorstep is missing. Wapsi asks for house and street number and offers a location pin.",
+    "label": "Asks for what is missing"
+  },
+  "location-share": {
+    "file": "assets/screens/location-share.webp",
+    "width": 997,
+    "height": 1964,
+    "alt": "WhatsApp Send location screen showing a map of Karachi and a button to send the current location",
+    "caption": "The customer’s side: WhatsApp’s location screen, used to send a pin for the order.",
+    "label": "The customer sends a pin"
+  },
+  "delivery-reply": {
+    "file": "assets/screens/delivery-reply.webp",
+    "width": 2559,
+    "height": 1176,
+    "alt": "Chat where a customer asks how many days delivery takes and the reply says usually two to three days",
+    "caption": "A delivery question and the AI reply, recreated from a real test chat.",
+    "label": "Answers delivery questions"
+  },
+  "decision-table": {
+    "file": "assets/screens/decision-table.webp",
+    "width": 1149,
+    "height": 208,
+    "alt": "Merchant decision table with five test orders showing clean address, status, risk score, risk level and reason",
+    "caption": "Recorded results from earlier testing: status, score, level and reason for five orders. Long cells are cut off in the original screen.",
+    "label": "Every decision has a reason"
+  },
+  "dashboard-overview": {
+    "file": "assets/screens/dashboard-overview.webp",
+    "width": 1345,
+    "height": 378,
+    "alt": "Wapsi dashboard overview with 239 processed orders, status counts, average risk score 47.9 and estimated money figures",
+    "caption": "Prototype dashboard over historical and controlled test orders. Money figures are modelled estimates, not measured savings. The status tiles add to 247 against a total of 239, a known counting issue.",
+    "label": "Order overview"
+  },
+  "dashboard-charts": {
+    "file": "assets/screens/dashboard-charts.webp",
+    "width": 1365,
+    "height": 425,
+    "alt": "Wapsi dashboard charts showing order status split, order quality by city and an average risk score gauge of 49.2",
+    "caption": "Status split, order quality by city and risk gauge. A separate test snapshot from the overview, so the numbers differ.",
+    "label": "Charts by status and city"
+  }
+}
