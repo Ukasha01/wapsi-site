@@ -49,6 +49,17 @@
       scene.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
     });
     hero.addEventListener('pointerleave', () => { scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
+    const journeyTilt = $('.journey-pin');
+    journeyTilt.addEventListener('pointermove', e => {
+      const r = journeyTilt.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+      journeyTilt.style.setProperty('--stage-ry', (x*2.6).toFixed(2)+'deg');
+      journeyTilt.style.setProperty('--stage-rx', (-y*1.6).toFixed(2)+'deg');
+    });
+    journeyTilt.addEventListener('pointerleave', () => {
+      journeyTilt.style.removeProperty('--stage-rx');
+      journeyTilt.style.removeProperty('--stage-ry');
+    });
     $$('[data-tilt]').forEach(el => {
       const k = el.dataset.tilt === 'soft' ? 2 : 4;
       if (el.classList.contains('g-wide') || el.dataset.tilt === 'soft') return; // wide surfaces stay flat
@@ -63,7 +74,8 @@
 
   // Order journey tabs
   const tabs = $$('[role=tab]'), stages = $$('.stage'), prev = $('#prev'), next = $('#next');
-  let step = 0;
+  const journeySection = $('.journey'), journeyPin = $('.journey-pin');
+  let step = 0, journeyJumping = false, jumpTimer;
   const show = (i, focus) => {
     step = (i + tabs.length) % tabs.length;
     tabs.forEach((t, n) => {
@@ -77,17 +89,45 @@
     prev.disabled = step === 0;
     next.textContent = step === tabs.length - 1 ? 'Start again' : 'Next stage';
   };
+  const jumpToStage = i => {
+    const distance = journeySection.offsetHeight - journeyPin.offsetHeight;
+    if (distance <= 0) return;
+    journeyJumping = true;
+    window.scrollTo({top: journeySection.offsetTop + distance * (i / (tabs.length - 1)), behavior: calm ? 'auto' : 'smooth'});
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(() => { journeyJumping = false; }, calm ? 80 : 1000);
+  };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(i));
+    t.addEventListener('click', () => { playing = false; show(i); jumpToStage(i); });
     t.addEventListener('keydown', e => {
       const to = { ArrowRight: step + 1, ArrowDown: step + 1, ArrowLeft: step - 1, ArrowUp: step - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault(); show(to, true);
     });
   });
-  prev.addEventListener('click', () => show(step - 1));
-  next.addEventListener('click', () => show(step + 1));
+  prev.addEventListener('click', () => { playing = false; show(step - 1); jumpToStage(step); });
+  next.addEventListener('click', () => { playing = false; show(step + 1); jumpToStage(step); });
   show(0);
+
+  // Scroll progress controls the six stages.
+  let scrollQueued = false;
+  const syncJourneyToScroll = () => {
+    scrollQueued = false;
+    if (journeyJumping || !journeySection || !journeyPin) return;
+    const distance = journeySection.offsetHeight - journeyPin.offsetHeight;
+    if (distance <= 0) return;
+    const progress = (scrollY - journeySection.offsetTop) / distance;
+    if (progress >= 0 && progress <= 1) {
+      const target = Math.round(progress * (tabs.length - 1));
+      if (target !== step) { playing = false; show(target); }
+    }
+  };
+  addEventListener('scroll', () => {
+    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(syncJourneyToScroll); }
+  }, {passive:true});
+  addEventListener('wheel', () => {
+    if (playing) { playing = false; auto.textContent = 'Play'; clearTimeout(timer); }
+  }, {passive:true});
 
   // Auto-advance while the journey is on screen; waits while the pointer or keyboard is on it
   const auto = $('#auto'), journey = $('.stages').parentElement;
