@@ -119,14 +119,14 @@
     const progress = (scrollY - journeySection.offsetTop) / distance;
     if (progress >= 0 && progress <= 1) {
       const target = Math.round(progress * (tabs.length - 1));
-      if (target !== step) { playing = false; show(target); }
+      if (target !== step) { playing = false; auto.textContent = 'Auto: off'; show(target); }
     }
   };
   addEventListener('scroll', () => {
     if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(syncJourneyToScroll); }
   }, {passive:true});
   addEventListener('wheel', () => {
-    if (playing) { playing = false; auto.textContent = 'Play'; clearTimeout(timer); }
+    if (playing) { playing = false; auto.textContent = 'Auto: off'; clearTimeout(timer); }
   }, {passive:true});
 
   // Auto-advance while the journey is on screen; waits while the pointer or keyboard is on it
