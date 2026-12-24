@@ -18,6 +18,51 @@
 
   // Scroll: progress bar, header line, hero depth
   const header = $('.header'), scene = $('#scene');
+  const hero = $('.hero'), rig = $('.rig'), slogan = $('.tagline');
+  const streets = [[123,334],[233,279],[343,334],[453,279],[343,224],[453,169]];
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const depthCards = $$('[data-tilt]');
+  function toggleMotionControl() {
+    slogan.disabled = !motion.matches;
+    slogan.title = motion.matches ? 'Pause or resume header and map motion' : '';
+  }
+  toggleMotionControl();
+  motion.addEventListener('change', toggleMotionControl);
+  slogan.addEventListener('click', () => {
+    const paused = document.documentElement.classList.toggle('paused');
+    slogan.setAttribute('aria-pressed', String(paused));
+  });
+
+  function moveMap() {
+    if (!motion.matches || scrollY > hero.offsetHeight + header.offsetHeight) return;
+    const grid = $('.hero-grid'), width = rig.offsetWidth;
+    const travel = hero.offsetHeight - grid.offsetHeight;
+    const start = innerWidth > 860 ? 0 : Math.max(0, hero.offsetHeight - innerHeight * .88);
+    const fraction = Math.max(0, Math.min(1, (scrollY - start) / (travel || innerHeight * .55)));
+    // Stop one parcel width before the marker, keeping the destination visible.
+    const progress = fraction * 4.3;
+    const leg = Math.floor(progress);
+    const [x,y] = streets[leg], [nextX,nextY] = streets[leg + 1];
+    const scale = 1 + fraction * .07;
+    const project = (a,b,center) => (center + (a + (b-a)*(progress-leg) - center)*scale) * width/660;
+    scene.style.setProperty('--px', project(x,nextX,330) + 'px');
+    scene.style.setProperty('--py', project(y,nextY,255) + 'px');
+    scene.style.setProperty('--map-scale', scale);
+    scene.style.setProperty('--slope', fraction * 15 + 'deg');
+    scene.style.setProperty('--bank', fraction * -5 + 'deg');
+    scene.style.setProperty('--lift', fraction * 18 + 'px');
+    scene.style.setProperty('--spin', 40 + fraction * 360 + 'deg');
+  }
+  function moveCards() {
+    if (!motion.matches) return;
+    for (const el of depthCards) {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) continue;
+      const position = (rect.top + rect.height/2) / innerHeight;
+      const angle = Math.min(1, Math.max(0, (position-.72)*2.5));
+      el.style.rotate = 'x ' + (angle * -14).toFixed(1) + 'deg';
+    }
+  }
   let queued = false;
   const onScroll = () => {
     queued = false;
@@ -25,9 +70,12 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     $('.progress').style.setProperty('--p', max > 0 ? scrollY / max : 0);
     header.classList.toggle('scrolled', scrollY > 8);
-    if (!calm && fine && scrollY < innerHeight) scene.style.setProperty('--par', `${(scrollY * .06).toFixed(1)}px`);
+    moveMap();
+    moveCards();
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", onScroll);
+  motion.addEventListener("change", onScroll);
   requestAnimationFrame(onScroll);
 
   // Reveal once, and mark the current nav section
@@ -47,17 +95,16 @@
 
   // Pointer tilt and magnetic buttons (mouse only)
   if (fine && !calm) {
-    const hero = $('.hero');
     const offset = (e, el) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5]; };
     hero.addEventListener('pointermove', e => {
-      const [x, y] = offset(e, hero);
-      scene.style.setProperty('--ry', `${(x * 9).toFixed(2)}deg`);
-      scene.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+      const [x, y] = offset(e, $('.hero-grid'));
+      scene.style.setProperty('--card-x', (-x * 54).toFixed(1)+'px');
+      scene.style.setProperty('--ry', `${(x * 23).toFixed(2)}deg`);
+      scene.style.setProperty('--rx', `${(-y * 17).toFixed(2)}deg`);
     });
-    hero.addEventListener('pointerleave', () => { scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
+    hero.addEventListener('pointerleave', () => { scene.style.removeProperty('--card-x'); scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
     $$('[data-tilt]').forEach(el => {
-      const k = el.dataset.tilt === 'soft' ? 2 : 4;
-      if (el.classList.contains('g-wide') || el.dataset.tilt === 'soft') return; // wide surfaces stay flat
+      const k = el.dataset.tilt === 'soft' || el.classList.contains('g-wide') ? 5 : 10;
       el.addEventListener('pointermove', e => { const [x, y] = offset(e, el); el.style.setProperty('--ty', `${x * k}deg`); el.style.setProperty('--tx', `${-y * k}deg`); });
       el.addEventListener('pointerleave', () => { el.style.removeProperty('--tx'); el.style.removeProperty('--ty'); });
     });
@@ -73,7 +120,6 @@
   const journey = $('.journey'), pin = $('.journey-pin');
   // Use the actual input device, including a mouse on a touchscreen laptop.
   const surface = $('.stages');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   surface.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || !motion.matches) return;
     const r = surface.getBoundingClientRect();

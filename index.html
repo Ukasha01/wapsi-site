@@ -28,6 +28,11 @@
 <header class="header">
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Wapsi home"><img src="assets/brand/wapsi-emblem.webp" width="463" height="495" alt="" class="emblem"><img src="assets/brand/wapsi-wordmark.webp" width="1150" height="198" alt="Wapsi" class="wordmark"></a>
+  <button class="tagline" lang="ur-Latn" type="button" aria-label="Parcel ki Wapsi khatam. Profit ki Wapsi shuru." aria-describedby="tag-help" aria-pressed="false">
+   <span>Parcel ki <b class="o">Wapsi khatam.</b></span>
+   <span>Profit ki <b class="g">Wapsi shuru.</b></span>
+  </button>
+  <span class="sr" id="tag-help">Toggle automatic header and map animation</span>
   <button class="menu" type="button" aria-expanded="false" aria-controls="links"><span></span><span></span><em class="sr">Menu</em></button>
   <nav id="links" aria-label="Main">
    <a href="#how">How it works</a><a href="#product">Product</a><a href="#decisions">Decisions</a><a href="#founder">Founder</a><a href="#faq">FAQ</a>
@@ -42,13 +47,17 @@
   <div class="hero-copy">
    <p class="status-line intro i1"><i></i>Pilot applications open</p>
    <h1 class="intro i2">Catch risky COD<br>orders <em>before<br>dispatch.</em></h1>
-   <p class="lead intro i3">Wapsi uses AI to spot incomplete addresses, asks customers for missing details on WhatsApp and flags orders for your team to review.</p>
+   <p class="lead intro i3">Wapsi uses AI to spot gaps in delivery addresses. It asks customers for missing details on WhatsApp and flags orders that need your review.</p>
    <div class="actions intro i4"><a class="btn btn-primary" href="https://wa.me/923283376469?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20request%20a%20Wapsi%20pilot%20for%20my%20store." target="_blank" rel="noopener" data-magnetic>Request a pilot <span aria-hidden="true">↑</span></a><a class="btn btn-quiet" href="#how">See how it works <span aria-hidden="true">↓</span></a></div>
-   <p class="small intro i4">In testing for cash-on-delivery stores in Pakistan.</p>
+   <p class="small intro i4">Built for cash-on-delivery stores in Pakistan.</p>
   </div>
   <div class="scene" id="scene">
    <div class="rig">
     <img class="route" src="assets/route.svg" alt="" width="660" height="510" fetchpriority="high">
+    <img class="map-pin" src="assets/pin.svg" width="120" height="154" alt="">
+    <div class="carrier" aria-hidden="true">
+     <div class="parcel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <a class="callout" href="#how">
      <small>Example order</small>
      <b>DHA Phase 4, Karachi</b>
@@ -62,17 +71,23 @@
 <section class="section problem surface-light" id="problem">
  <div class="wrap split">
   <div class="reveal">
-   <h2>A neighbourhood isn’t a doorstep.</h2>
-   <p class="lead">“DHA Phase 4, Karachi” tells a rider where to start. Without a street or house number, you could pay to ship a parcel that comes straight back.</p>
-   <p>Wapsi checks the address while you still have time to ask.</p>
+   <h2>Why do parcels come back?</h2>
+   <p class="lead">In this example, <strong>27% of returns</strong> involve an unavailable customer or a bad address. Wapsi helps you check both before dispatch.</p>
+   <ul class="breakdown" aria-label="Illustrative share of returned parcels">
+    <li style="--share:65%"><span>Delivery refused</span><b>65%</b></li>
+    <li style="--share:14%"><span>Customer unavailable</span><b>14%</b></li>
+    <li style="--share:13%"><span>Bad address</span><b>13%</b></li>
+    <li style="--share:8%"><span>Other reasons</span><b>8%</b></li>
+   </ul>
   </div>
   <div class="reveal">
-   <div class="calc">
+   <div class="calc" data-tilt="soft">
     <h3>What could returns cost you?</h3>
+    <p>Try an example with 25% of orders returned.</p>
     <label for="orders">Monthly COD orders <output id="orders-out">1,000</output></label>
     <input id="orders" type="range" min="200" max="5000" step="100" value="1000">
     <p class="cost" aria-live="polite"><strong id="cost">Rs 162,500</strong><span id="cost-note">250 returns at Rs 650 each</span></p>
-    <p class="source">Illustrative monthly cost for all returns at 25%. Based on WebX, <cite>The Untold Story Behind Returned Parcels</cite>, p. 8. Actual costs vary.</p>
+    <p class="source">Estimated monthly expenses across all returns, including shipping, packaging and marketing. Actual costs vary.</p>
     <noscript>Example for 1,000 orders. Enable JavaScript to adjust.</noscript>
    </div>
   </div>
@@ -93,7 +108,7 @@
    <div class="stage" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
     <div class="stage-text"><h3>Can a rider find the door?</h3><p>Wapsi checks Google Places and web results. An area match alone can’t confirm a doorstep.</p></div><div class="stage-visual"><div class="evidence-card"><b>Location evidence</b><ul><li><span>Area match</span><strong>DHA Phase 4</strong></li><li><span>City match</span><strong>Karachi</strong></li><li><span>House / street</span><strong>Still missing</strong></li></ul><small>Illustration</small></div></div></div>
    <div class="stage" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
-    <div class="stage-text"><h3>Ask on WhatsApp</h3><p>The customer can send the missing details or a pin.</p><p class="small">WhatsApp test screens · Select to enlarge.</p></div><div class="stage-visual"><div class="duo"><button class="shot phone" type="button" data-shot="location-request" data-caption="Clarification on a test order: the area is known, the doorstep is missing. Wapsi asks for house and street number and offers a location pin." aria-label="Open full size: Asks for what is missing"><img src="assets/screens/location-request.webp" srcset="assets/screens/location-request-small.webp 640w, assets/screens/location-request.webp 1059w" sizes="168px" width="1059" height="1964" alt="WhatsApp message in Roman Urdu saying DHA Phase 4 is mentioned but house and street numbers are missing, with Share Location, Sahi Address and Cancel buttons" loading="lazy" decoding="async"></button><button class="shot phone" type="button" data-shot="location-share" data-caption="The customer’s side: WhatsApp’s location screen, used to send a pin for the order." aria-label="Open full size: The customer sends a pin"><img src="assets/screens/location-share.webp" srcset="assets/screens/location-share-small.webp 640w, assets/screens/location-share.webp 997w" sizes="168px" width="997" height="1964" alt="WhatsApp Send location screen showing a map of Karachi and a button to send the current location" loading="lazy" decoding="async"></button></div></div></div>
+    <div class="stage-text"><h3>Ask on WhatsApp</h3><p>The customer can send a street and house number or share a location pin.</p><p class="small">WhatsApp example · Select to enlarge.</p></div><div class="stage-visual"><div class="duo"><button class="shot phone" type="button" data-shot="location-request" data-caption="Clarification on a test order: the area is known, the doorstep is missing. Wapsi asks for house and street number and offers a location pin." aria-label="Open full size: Asks for what is missing"><img src="assets/screens/location-request.webp" srcset="assets/screens/location-request-small.webp 640w, assets/screens/location-request.webp 1059w" sizes="168px" width="1059" height="1964" alt="WhatsApp message in Roman Urdu saying DHA Phase 4 is mentioned but house and street numbers are missing, with Share Location, Sahi Address and Cancel buttons" loading="lazy" decoding="async"></button><button class="shot phone" type="button" data-shot="location-share" data-caption="The customer’s side: WhatsApp’s location screen, used to send a pin for the order." aria-label="Open full size: The customer sends a pin"><img src="assets/screens/location-share.webp" srcset="assets/screens/location-share-small.webp 640w, assets/screens/location-share.webp 997w" sizes="168px" width="997" height="1964" alt="WhatsApp Send location screen showing a map of Karachi and a button to send the current location" loading="lazy" decoding="async"></button></div></div></div>
    <div class="stage" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0">
     <div class="stage-text"><h3>The reply is checked again</h3><p>Wapsi checks the new details against location evidence before updating the order.</p></div><div class="stage-visual"><div class="loop"><ol><li>Customer replies</li><li>Address read again</li><li>Evidence checked again</li><li>Rules run again</li></ol><small>Illustration</small></div></div></div>
    <div class="stage" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0">
@@ -107,38 +122,31 @@
 
 <section class="section surface-light" id="product">
  <div class="wrap">
-  <header class="head reveal"><h2>What customers see</h2><p>Separate test conversations. Select a screen to enlarge.</p></header>
+  <header class="head reveal"><h2>What customers see</h2><p>Explore two separate WhatsApp examples. Select either to enlarge.</p></header>
   <div class="gallery">
-   <figure class="card-shot g-confirm" data-tilt><button class="shot" type="button" data-shot="order-confirmation" data-caption="Order confirmation on a test order. The customer typed “faisal masjid”; Wapsi proposed the fuller address, and the customer still has to confirm it." aria-label="Open full size: Proposes the address, waits for a yes"><img src="assets/screens/order-confirmation.webp" srcset="assets/screens/order-confirmation-small.webp 820w, assets/screens/order-confirmation.webp 1629w" sizes="(max-width:520px) 90vw, 560px" width="1629" height="1707" alt="WhatsApp order confirmation showing a test order for earphones, a full Islamabad address for Faisal Masjid, and Confirm and Cancel buttons" loading="lazy" decoding="async"></button><figcaption><b>Address confirmation</b><span>The customer can confirm the suggested address or cancel.</span></figcaption></figure>
-   <figure class="card-shot g-reply" data-tilt><button class="shot" type="button" data-shot="delivery-reply" data-caption="A delivery question and the AI reply, recreated from a real test chat." aria-label="Open full size: Answers delivery questions"><img src="assets/screens/delivery-reply.webp" srcset="assets/screens/delivery-reply-small.webp 820w, assets/screens/delivery-reply.webp 2559w" sizes="(max-width:600px) 90vw, 560px" width="2559" height="1176" alt="Chat where a customer asks how many days delivery takes and the reply says usually two to three days" loading="lazy" decoding="async"></button><figcaption><b>Answers delivery questions</b><span>A delivery question and the AI reply, recreated from a real test chat.</span></figcaption></figure>
+   <figure class="card-shot reveal g-confirm" data-tilt><button class="shot" type="button" data-shot="order-confirmation" data-caption="Order confirmation on a test order. The customer typed “faisal masjid”; Wapsi proposed the fuller address, and the customer still has to confirm it." aria-label="Open full size: Proposes the address, waits for a yes"><img src="assets/screens/order-confirmation.webp" srcset="assets/screens/order-confirmation-small.webp 820w, assets/screens/order-confirmation.webp 1629w" sizes="(max-width:520px) 90vw, 560px" width="1629" height="1707" alt="WhatsApp order confirmation showing a test order for earphones, a full Islamabad address for Faisal Masjid, and Confirm and Cancel buttons" loading="lazy" decoding="async"></button><figcaption><b>Address confirmation</b><span>The customer can confirm the suggested address or cancel.</span></figcaption></figure>
+   <figure class="card-shot reveal g-reply" data-tilt><button class="shot" type="button" data-shot="delivery-reply" data-caption="A delivery question and the AI reply, recreated from a real test chat." aria-label="Open full size: Answers delivery questions"><img src="assets/screens/delivery-reply.webp" srcset="assets/screens/delivery-reply-small.webp 820w, assets/screens/delivery-reply.webp 2559w" sizes="(max-width:600px) 90vw, 560px" width="2559" height="1176" alt="Chat where a customer asks how many days delivery takes and the reply says usually two to three days" loading="lazy" decoding="async"></button><figcaption><b>Answers delivery questions</b><span>Wapsi answers using your store’s delivery settings. Recreated from a test chat.</span></figcaption></figure>
   </div>
   <div class="dash reveal" id="dashboard">
    <header class="head"><h2>Where do orders need attention?</h2><p>Compare order quality by city, status and risk.</p></header>
 
-   <figure class="card-shot g-wide" data-tilt><button class="shot" type="button" data-shot="dashboard-charts" data-caption="Status split, order quality by city and risk gauge. A separate test snapshot; figures shown belong to this snapshot only." aria-label="Open full size: Charts by status and city"><img src="assets/screens/dashboard-charts.webp" srcset="assets/screens/dashboard-charts-small.webp 820w, assets/screens/dashboard-charts.webp 1365w" sizes="(max-width:1180px) 100vw, 1130px" width="1365" height="425" alt="Wapsi dashboard charts showing order status split, order quality by city and an average risk score gauge of 49.2" loading="lazy" decoding="async"></button><figcaption><b>Merchant dashboard · Test data</b></figcaption></figure>
+   <figure class="card-shot reveal g-wide" data-tilt><button class="shot" type="button" data-shot="dashboard-charts" data-caption="Status split, order quality by city and risk gauge. A separate test snapshot; figures shown belong to this snapshot only." aria-label="Open full size: Charts by status and city"><img src="assets/screens/dashboard-charts.webp" srcset="assets/screens/dashboard-charts-small.webp 820w, assets/screens/dashboard-charts.webp 1365w" sizes="(max-width:1180px) 100vw, 1130px" width="1365" height="425" alt="Wapsi dashboard charts showing order status split, order quality by city and an average risk score gauge of 49.2" loading="lazy" decoding="async"></button><figcaption><b>Merchant dashboard · Sample data</b></figcaption></figure>
   </div>
  </div>
 </section>
 
 <section class="section" id="decisions">
  <div class="wrap">
-  <header class="head reveal"><h2>Four decisions, each with a reason</h2><p>Select a status to highlight matching test orders.</p></header>
+  <header class="head reveal"><h2>Four decisions, each with a reason</h2><p>Select a status to highlight matching sample orders.</p></header>
   <div class="decide reveal">
    <div class="d-list" role="group" aria-label="Highlight orders by status"><button type="button" class="d d-auto" aria-pressed="true" data-rows="0,2"><b>Auto-Confirmed</b><span>Checks passed. Awaiting customer confirmation.</span></button><button type="button" class="d d-flag" aria-pressed="false" data-rows="3,4"><b>Risk Flagged</b><span>Check uncertain details.</span></button><button type="button" class="d d-reject" aria-pressed="false" data-rows="1"><b>Rejected</b><span>Resolve the conflict before shipping.</span></button><button type="button" class="d d-manual" aria-pressed="false" data-rows=""><b>Manual Review</b><span>A person needs to decide.</span></button></div>
    <figure class="table-fig">
     <p id="matches" role="status"></p>
     <p class="table-hint">Swipe across the table or tap to enlarge.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Decision table, scrolls sideways"><div class="table-box"><button class="shot" type="button" data-shot="decision-table" data-caption="Five earlier test orders with status, risk score and reason. Some source text is truncated." aria-label="Open full size: Every decision has a reason"><img src="assets/screens/decision-table.webp" srcset="assets/screens/decision-table-small.webp 820w, assets/screens/decision-table.webp 1149w" sizes="1150px" width="1149" height="208" alt="Merchant decision table with five test orders showing clean address, status, risk score, risk level and reason" loading="lazy" decoding="async"></button><i class="row-hl" data-row="0" style="top:15.4%"></i><i class="row-hl" data-row="1" style="top:32.3%"></i><i class="row-hl" data-row="2" style="top:49.2%"></i><i class="row-hl" data-row="3" style="top:66.1%"></i><i class="row-hl" data-row="4" style="top:83.0%"></i></div></div>
-    <figcaption>Five test orders. Some cells are truncated in the original. The Pindi Sultan Pur order scored 92 (critical). Wapsi rejected it for a city mismatch between Kharan and Kharian.</figcaption>
+    <figcaption>Sample orders · Wapsi rejected the Pindi Sultan Pur order after detecting a city mismatch between Kharan and Kharian. Risk score 92 (critical).</figcaption>
    </figure>
   </div>
- </div>
-</section>
-
-<section class="section surface-light" id="status">
- <div class="wrap">
-  <header class="head reveal"><h2>What works today?</h2><p>Wapsi is in development. No external merchant uses it on live orders yet. Return reduction remains unproven.</p></header>
-  <div class="status-grid reveal"><div class="st st-ok"><h3>Working in testing</h3><ul><li>Shopify integration</li><li>Gemini address interpretation</li><li>Google Places and web evidence</li><li>Rule-based decisions and risk score</li><li>WhatsApp confirmation, location pin and replies</li><li>Merchant dashboard and analytics</li></ul></div><div class="st st-part"><h3>Partly built</h3><ul><li>WooCommerce: customer replies do not sync back</li><li>Supabase storage: in the prototype</li></ul></div><div class="st st-no"><h3>Not built</h3><ul><li>Direct courier integrations</li></ul></div></div>
  </div>
 </section>
 
@@ -157,7 +165,7 @@
 <section class="section surface-light" id="faq">
  <div class="wrap split faq">
   <header class="head reveal"><h2>Questions merchants ask</h2></header>
-  <div class="reveal"><details><summary>Which stores is Wapsi designed for?</summary><p>Pakistani stores taking cash-on-delivery orders.</p></details><details><summary>Which integrations work today?</summary><p>Shopify works in testing. WooCommerce reply sync and direct courier integrations are unavailable.</p></details><details><summary>How does address intelligence work?</summary><p>AI interprets the address. Wapsi checks it against Google Places and web results.</p></details><details><summary>Does AI make the final decision?</summary><p>No. Rules set the status. Your team decides what ships.</p></details><details><summary>What happens when the address is unclear?</summary><p>Wapsi asks on WhatsApp, rechecks the reply and flags unresolved issues.</p></details><details><summary>Do customers share a location for every order?</summary><p>Only when the written address is insufficient.</p></details><details><summary>What happens to order and customer data?</summary><p>The prototype uses Gemini, Google Places, WhatsApp and Supabase. Ask about data handling before sharing orders. A formal policy is still pending.</p></details><details><summary>Is Wapsi already live with merchants?</summary><p>No. Testing is ongoing.</p></details><details><summary>How do I request a pilot?</summary><p><a href="https://wa.me/923283376469?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20request%20a%20Wapsi%20pilot%20for%20my%20store." target="_blank" rel="noopener">Message us on WhatsApp</a> or email <a href="mailto:ukasha.ghufran257@gmail.com">ukasha.ghufran257@gmail.com</a>.</p></details></div>
+  <div class="reveal"><details><summary>Which stores is Wapsi designed for?</summary><p>Pakistani stores taking cash-on-delivery orders.</p></details><details><summary>Can I connect my store?</summary><p>The pilot focuses on Shopify. If you use WooCommerce, ask us about your order and WhatsApp workflow before joining.</p></details><details><summary>How does address intelligence work?</summary><p>AI interprets the address. Wapsi checks it against Google Places and web results.</p></details><details><summary>Does AI make the final decision?</summary><p>No. Rules set the status. Your team decides what ships.</p></details><details><summary>What happens when the address is unclear?</summary><p>Wapsi asks on WhatsApp, rechecks the reply and flags unresolved issues.</p></details><details><summary>Do customers share a location for every order?</summary><p>Only when the written address is insufficient.</p></details><details><summary>What happens to order and customer data?</summary><p>Wapsi uses Gemini and Google Places for address checks, WhatsApp for messages and Supabase for storage. Ask about data handling before sharing orders. A formal policy is still pending.</p></details><details><summary>What does the pilot cover?</summary><p>Walk through sample orders, review address checks and see how WhatsApp replies inform dispatch decisions.</p></details><details><summary>How do I request a pilot?</summary><p><a href="https://wa.me/923283376469?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20request%20a%20Wapsi%20pilot%20for%20my%20store." target="_blank" rel="noopener">Message us on WhatsApp</a> or email <a href="mailto:ukasha.ghufran257@gmail.com">ukasha.ghufran257@gmail.com</a>.</p></details></div>
  </div>
 </section>
 

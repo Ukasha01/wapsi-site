@@ -17,7 +17,7 @@ Originals from the founder's presentation; addresses and orders are test data pe
 
 ## WebX figures
 Source: WebX, *The Untold Story Behind Returned Parcels*, pages 5 and 8. The 25% return rate is illustrative; sample size and period are not given. The calculator (Rs 650 per return) is hypothetical.
-**Get WebX's written permission to reproduce these figures before promoting the site publicly.**
+The owner confirmed permission to use these figures under Wapsi’s name without a public credit. Keep them illustrative. Page 5 lists 65% refused, 14% consignee unavailable and 13% bad address. The remaining 8% combines non-service area, shipper request and damage. The 27% grouping follows the supplied Wapsi carousel, slide 2. It describes the return mix and makes no prediction of avoidable returns.
 
 ## Logo
 Cut from the founder's brand artwork with the dark background removed; not redrawn or recoloured. Replace with the original vector file when available.

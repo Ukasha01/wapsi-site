@@ -3,7 +3,6 @@
   <radialGradient id="fade"><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
   <mask id="edge"><ellipse cx="330" cy="273" rx="355" ry="242" fill="url(#fade)"/></mask>
   <linearGradient id="roof" x2=".4" y2="1"><stop stop-color="#404144"/><stop offset="1" stop-color="#26272b"/></linearGradient>
-  <linearGradient id="amber" x2=".7" y2="1"><stop stop-color="#ffcc71"/><stop offset=".48" stop-color="#ff912a"/><stop offset="1" stop-color="#ed5607"/></linearGradient>
   <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
   <g id="block" stroke="#525254" stroke-width=".8" stroke-linejoin="round">
    <path fill="#171719" d="M0 0l40 20v19L0 19z"/>
@@ -44,9 +43,5 @@
   <ellipse rx="63" ry="30" stroke="#ff8c32" opacity=".5"/>
   <ellipse rx="43" ry="20" stroke="#ff952e" stroke-width="2"/>
   <ellipse rx="22" ry="10" fill="#ffc262"/>
-  <path fill="#ad420c" d="M0 0Q-56-64-56-91a56 56 0 0 1 112 0Q56-64 0 0"/>
-  <path fill="url(#amber)" stroke="#ffba61" stroke-width="2" d="M0 0Q-50-66-50-93a52 52 0 1 1 104 0Q54-64 0 0"/>
-  <circle cx="2" cy="-94" r="29" fill="#231912" stroke="#ffbc6f" stroke-width="3"/>
-  <path fill="#ffa447" d="M-15-102l17-9 17 9-17 9zm0 4 15 8v17l-15-9zm34 0L4-90v17l15-9z"/>
  </g>
 </svg>
