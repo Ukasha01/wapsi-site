@@ -12,7 +12,7 @@ The site says AI helps interpret and a deterministic rule engine sets the state.
 ## Screenshots
 Originals from the founder's presentation; addresses and orders are test data per the founder. See `SCREENSHOTS.md`.
 - The delivery-time chat is labelled "recreated from a real test chat" in the presentation itself; the site says the same.
-- The dashboard status tiles add to 247 while the total reads 239. The caption says so. Replace the screenshot once fixed, then remove the note.
+- The dashboard overview screenshot is excluded from the public page because its status tiles add to 247 while the total reads 239. Keep it hidden until a corrected screenshot is supplied.
 - There is no screenshot of a customer's correction being revalidated. That stage uses a labelled diagram.
 
 ## WebX figures
