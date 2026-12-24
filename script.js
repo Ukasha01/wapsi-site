@@ -110,10 +110,10 @@
       title: 'Start with what the customer actually entered.',
       description: 'Wapsi reads the address as provided and looks for missing details, unclear landmarks or conflicting information.',
       tag: 'Customer-provided information stays identifiable',
-      label: 'WHATSAPP ADDRESS CLARIFICATION · TEST CASE',
+      label: 'CUSTOMER-ENTERED LANDMARK · EXAMPLE',
       image: 'assets/address-query-example.webp',
-      alt: 'Wapsi WhatsApp message asking for the complete delivery address after a landmark-only entry',
-      caption: 'Landmark-only address test — Wapsi asks the customer to provide the complete delivery location.'
+      alt: 'Wapsi address input example showing the customer-entered landmark Faisal Masjid',
+      caption: 'Address input example — the customer-entered landmark is “Faisal Masjid”.'
     },
     {
       kicker: 'ADDRESS COMPLETENESS',
