@@ -56,17 +56,6 @@
       journeyPanel.style.setProperty('--stage-rx', (-y*1.6).toFixed(2)+'deg');
     });
     journeyPanel.addEventListener('pointerleave',()=>{journeyPanel.style.removeProperty('--stage-rx');journeyPanel.style.removeProperty('--stage-ry');});
-    const journeyTilt = $('.journey-pin');
-    journeyTilt.addEventListener('pointermove', e => {
-      const r = journeyTilt.getBoundingClientRect();
-      const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
-      journeyTilt.style.setProperty('--stage-ry', (x*2.6).toFixed(2)+'deg');
-      journeyTilt.style.setProperty('--stage-rx', (-y*1.6).toFixed(2)+'deg');
-    });
-    journeyTilt.addEventListener('pointerleave', () => {
-      journeyTilt.style.removeProperty('--stage-rx');
-      journeyTilt.style.removeProperty('--stage-ry');
-    });
     $$('[data-tilt]').forEach(el => {
       const k = el.dataset.tilt === 'soft' ? 2 : 4;
       if (el.classList.contains('g-wide') || el.dataset.tilt === 'soft') return; // wide surfaces stay flat
@@ -126,7 +115,7 @@
     const progress = (scrollY - journeySection.offsetTop) / distance;
     if (progress >= 0 && progress <= 1) {
       const target = Math.round(progress * (tabs.length - 1));
-      if (target !== step) { playing = false; auto.textContent = 'Auto: off'; show(target); }
+      if (target !== step) { playing = false; auto.textContent = 'Play'; show(target); }
     }
   };
   addEventListener('scroll', () => {
@@ -138,10 +127,10 @@
 
   // Auto-advance while the journey is on screen; waits while the pointer or keyboard is on it
   const auto = $('#auto'), journey = $('.stages').parentElement;
-  let playing = false, seen = false, hover = false, timer;
+  let playing = !calm, seen = false, hover = false, timer;
   const schedule = () => {
     clearTimeout(timer);
-    auto.textContent = playing ? 'Pause' : 'Auto: off';
+    auto.textContent = playing ? 'Pause' : 'Play';
     if (playing && seen && !hover && !box_open()) timer = setTimeout(() => { show(step + 1); schedule(); }, 4000);
   };
   const box_open = () => document.querySelector('.box').open;
