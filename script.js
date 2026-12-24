@@ -55,14 +55,6 @@
       scene.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
     });
     hero.addEventListener('pointerleave', () => { scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
-    const journeyPanel = $('.journey-pin');
-    journeyPanel.addEventListener('pointermove', e => {
-      if (!journeyPanel.parentElement.classList.contains("pinned")) return;
-      const r=journeyPanel.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      journeyPanel.style.setProperty('--stage-ry', (x*2.4).toFixed(2)+'deg');
-      journeyPanel.style.setProperty('--stage-rx', (-y*1.6).toFixed(2)+'deg');
-    });
-    journeyPanel.addEventListener('pointerleave',()=>{journeyPanel.style.removeProperty('--stage-rx');journeyPanel.style.removeProperty('--stage-ry');});
     $$('[data-tilt]').forEach(el => {
       const k = el.dataset.tilt === 'soft' ? 2 : 4;
       if (el.classList.contains('g-wide') || el.dataset.tilt === 'soft') return; // wide surfaces stay flat
@@ -79,6 +71,21 @@
   const tabs = $$('[role=tab]'), stages = $$('.stage');
   const prev = $('#prev'), next = $('#next'), auto = $('#auto');
   const journey = $('.journey'), pin = $('.journey-pin');
+  // Use the actual input device, including a mouse on a touchscreen laptop.
+  const surface = $('.stages');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  surface.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !motion.matches) return;
+    const r = surface.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    surface.style.setProperty('--yaw', (x * 9).toFixed(2) + 'deg');
+    surface.style.setProperty('--pitch', (-y * 7).toFixed(2) + 'deg');
+    surface.style.setProperty('--pan', (x * 36).toFixed(1) + 'px');
+  });
+  surface.addEventListener('pointerleave', () => {
+    for (const key of ['--yaw', '--pitch', '--pan']) surface.style.removeProperty(key);
+  });
   const last = tabs.length - 1;
   let step = 0, timer, distance = 0, inset = 0;
   const pause = () => {
@@ -87,7 +94,9 @@
     auto.textContent = 'Play';
   };
   const show = i => {
-    step = (i + tabs.length) % tabs.length;
+    const target = (i + tabs.length) % tabs.length;
+    surface.style.setProperty('--direction', target < step ? -1 : 1);
+    step = target;
     tabs.forEach((tab, n) => {
       tab.setAttribute('aria-selected', String(n === step));
       tab.tabIndex = n === step ? 0 : -1;
@@ -120,19 +129,31 @@
   next.addEventListener('click', () => manual(step+1));
   show(0);
 
+  let previousProgress;
   function syncJourney() {
     if (!distance) return;
     const progress = Math.max(0, Math.min(1, (scrollY - origin()) / distance));
     const target = Math.round(progress * last);
+    // Follow partial wheel movement between the six stops.
+    if (progress !== previousProgress) {
+      previousProgress = progress;
+      pin.style.setProperty('--progress', progress);
+      surface.style.setProperty('--drift', ((target - progress * last) * 32).toFixed(1) + 'px');
+    }
     if (target !== step) { pause(); show(target); }
   }
-  const desktop = matchMedia('(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  const desktop = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
   function measure() {
     const height = pin.offsetHeight;
-    const fits = desktop.matches && height + 104 <= innerHeight;
+    const fits = desktop.matches && height + header.offsetHeight + 16 <= innerHeight;
     inset = Math.round((innerHeight + header.offsetHeight - height) / 2);
     journey.style.setProperty('--pin-top', inset + 'px');
     journey.classList.toggle('pinned', fits);
+    if (!fits) {
+      previousProgress = undefined;
+      surface.style.removeProperty('--drift');
+      pin.style.removeProperty('--progress');
+    }
     distance = fits ? journey.offsetHeight - height : 0;
     syncJourney();
   }
