@@ -28,7 +28,7 @@ The `netlify.toml` file sets the publish directory.
 - `assets/address-query-example.webp` — original landmark-only address clarification conversation.
 - `assets/carousel-ai-reply.webp` — original address-completeness message for a test address.
 - `assets/location-pin-flow.webp` — original rural-address clarification conversation.
-- `assets/dashboard-decisions-test.webp` — original merchant decision-table screenshot from test and historical orders.
+- `assets/dashboard-review-redacted.webp` — original merchant decision-table screenshot from test and historical orders.
 
 The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes.
 - `assets/wapsi-symbol.webp` — crop of the supplied Wapsi brand artwork; no recolouring.
@@ -51,3 +51,6 @@ The screenshots are unblurred and show sample/historical test data. They are not
 - Pilot WhatsApp: +92 328 3376469
 
 - `assets/wapsi-logo-mark.png` — high-resolution transparent brand emblem.
+
+
+The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes. The dashboard’s financial-impact figures are illustrative and must not be represented as actual customer savings.
