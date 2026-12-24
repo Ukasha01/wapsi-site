@@ -102,7 +102,7 @@
     t.addEventListener('keydown', e => {
       const to = { ArrowRight: step + 1, ArrowDown: step + 1, ArrowLeft: step - 1, ArrowUp: step - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (to === undefined) return;
-      e.preventDefault(); show(to, true);
+      e.preventDefault(); show(to, true); jumpToStage(step);
     });
   });
   prev.addEventListener('click', () => { playing = false; show(step - 1); jumpToStage(step); });
@@ -131,10 +131,10 @@
 
   // Auto-advance while the journey is on screen; waits while the pointer or keyboard is on it
   const auto = $('#auto'), journey = $('.stages').parentElement;
-  let playing = !calm, seen = false, hover = false, timer;
+  let playing = false, seen = false, hover = false, timer;
   const schedule = () => {
     clearTimeout(timer);
-    auto.textContent = playing ? 'Pause' : 'Play';
+    auto.textContent = playing ? 'Pause' : 'Auto: off';
     if (playing && seen && !hover && !box_open()) timer = setTimeout(() => { show(step + 1); schedule(); }, 4000);
   };
   const box_open = () => document.querySelector('.box').open;
