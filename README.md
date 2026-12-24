@@ -53,4 +53,4 @@ The screenshots are unblurred and show sample/historical test data. They are not
 - `assets/wapsi-logo-mark.png` — high-resolution transparent brand emblem.
 
 
-The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes. The dashboard’s financial-impact figures are illustrative and must not be represented as actual customer savings.
+The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes. Any separate return-cost models on the site are illustrative calculations, not actual customer savings.

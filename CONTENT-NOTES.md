@@ -28,3 +28,7 @@ The page places the source qualification inside expandable "source context" and 
 ## Logo asset note
 
 The website uses a cleaned, high-resolution transparent emblem recreation based on the founder-provided Wapsi brand artwork. It preserves the parcel-in-loop concept and orange/green arrow palette. The original square brand artwork remains the reference.
+
+
+## Screenshot qualification
+The site uses original, unblurred Wapsi screenshots from founder-provided development/test presentations. Visible addresses and order details are sample or historical test records supplied by the founder. The merchant decision-table screenshot shows those test/historical order records; it is not live external merchant traffic or proof of delivery-outcome improvement. Other parts of the website include separate illustrative return-cost calculations; those are assumptions, not Wapsi-measured savings.

@@ -140,10 +140,10 @@
       title: 'Give the merchant a status and a reason.',
       description: 'A deterministic decision engine assigns the next state. When the evidence is not enough, the order can be flagged or sent for manual review.',
       tag: 'Rules decide. AI does not make the final call.',
-      label: 'MERCHANT OVERVIEW · TEST DATA',
+      label: 'MERCHANT DECISIONS · TEST DATA',
       image: 'assets/dashboard-review-redacted.webp',
-      alt: 'Wapsi order overview dashboard showing test counts, order statuses, risk score and illustrative financial-impact cards',
-      caption: 'Wapsi dashboard overview from test and historical records. Financial-impact figures are illustrative, not measured merchant savings.'
+      alt: 'Wapsi merchant decision table showing sample orders, delivery statuses, risk scores and reason tags',
+      caption: 'Wapsi merchant decision table from test and historical orders. Sample records are shown; this is not live external merchant traffic.'
     }
   ];
   const tabs = $$('.workflow-tab');
