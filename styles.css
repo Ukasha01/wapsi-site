@@ -316,3 +316,56 @@ body:has(.box[open]){overflow:hidden}
   .js .reveal{opacity:1;translate:none}
   .js .reveal:not(.in) .bars i{transform:scaleX(var(--v))}
 }
+
+
+/* Wapsi readability and scroll-story refinement */
+:root{--muted:#c1c4cb;--line:#3a3e46;--card:#22252b}
+.surface-light{--bg:#f3f5f7;--card:#fff;--text:#171a20;--muted:#4b5563;--line:#d9dee5;--orange:#a94d08;--green:#4f7516;background:var(--bg);color:var(--text)}
+.surface-light .head p,.surface-light .source,.surface-light .problem p,.surface-light .founder p,.surface-light .stage-text p{color:var(--muted)}
+.surface-light .stage,.surface-light .d,.surface-light .card-shot{background:#fff;border-color:var(--line)}
+.surface-light .tabs button{color:#515b68}
+.surface-light .tabs button[aria-selected=true]{color:#171a20}
+.surface-light .tabs i{background:#fff;border-color:#aeb6c2}
+.surface-light .rail{background:#d8dee6}
+.surface-light .parts li,.surface-light .loop li,.surface-light .typed b{background:#f5f7f9;color:#171a20;border-color:#d9dee5}
+.surface-light .st li,.surface-light .faq details{border-color:var(--line)}
+.surface-light .faq details a{color:#914307}
+.surface-light .table-scroll{border-color:#c8ced7}
+.surface-light .pager button{border-color:#aeb6c2;color:#171a20}
+.surface-light .pager button:hover{background:#edf0f3}
+.surface-light .btn-quiet{border-color:#aeb6c2;color:#171a20}
+.surface-light .btn-quiet:hover{background:#e7ebef}
+.journey{position:relative;min-height:540vh}
+.journey-pin{position:sticky;top:82px;min-height:calc(100svh - 96px);display:flex;flex-direction:column;justify-content:center;padding:8px 0 12px}
+.journey-pin .tabs{flex:none;margin-bottom:14px}
+.journey-pin .stages{flex:1;display:grid;align-items:center;min-height:0}
+.journey-pin .stage{min-height:min(500px,calc(100svh - 235px));}
+.journey-pin .pager{flex:none}
+.stage.on{transform:perspective(1400px) rotateX(var(--stage-rx,0deg)) rotateY(var(--stage-ry,0deg));transform-style:preserve-3d;transition:transform .35s var(--ease),background .3s,border-color .3s}
+.stage-visual{transform:translateZ(18px)}
+.stage-text{transform:translateZ(8px)}
+.tabs button{min-height:48px}
+.pager button,.box-bar button{min-height:44px}
+@media(max-width:860px){
+ .journey{min-height:560vh}
+ .journey-pin{top:72px;min-height:calc(100svh - 84px)}
+ .journey-pin .stage{min-height:min(540px,calc(100svh - 230px))}
+ .tabs button span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:.68rem;line-height:1.2;text-align:center}
+}
+@media(max-width:520px){
+ .journey{min-height:620vh}
+ .journey-pin{top:64px;min-height:calc(100svh - 74px);padding:4px 0 8px}
+ .journey-pin .tabs{gap:0}
+ .journey-pin .tabs button{padding-inline:1px;gap:6px}
+ .journey-pin .tabs button span{font-size:.58rem;max-width:56px}
+ .journey-pin .tabs i{width:32px;height:32px}
+ .journey-pin .stage{padding:18px;min-height:min(560px,calc(100svh - 225px))}
+ .journey-pin .pager{justify-content:space-between}
+ .journey-pin .pager button{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .journey{min-height:0!important}
+ .journey-pin{position:static;min-height:0}
+ .journey-pin .stage{min-height:0}
+ .stage.on{transform:none!important}
+}
