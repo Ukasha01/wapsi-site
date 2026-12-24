@@ -110,40 +110,40 @@
       title: 'Start with what the customer actually entered.',
       description: 'Wapsi reads the address as provided and looks for missing details, unclear landmarks or conflicting information.',
       tag: 'Customer-provided information stays identifiable',
-      label: 'ADDRESS INPUT · PRODUCT EXAMPLE',
+      label: 'WHATSAPP ADDRESS CLARIFICATION · TEST CASE',
       image: 'assets/address-query-example.webp',
-      alt: 'Address input example from Wapsi presentation showing a customer-entered landmark',
-      caption: 'Address example from the Wapsi presentation'
+      alt: 'Wapsi WhatsApp message asking for the complete delivery address after a landmark-only entry',
+      caption: 'Landmark-only address test — Wapsi asks the customer to provide the complete delivery location.'
     },
     {
-      kicker: 'LOCATION EVIDENCE',
-      title: 'Check signals before treating a place as verified.',
-      description: 'AI-assisted reading is compared with available location evidence. A search result is a clue — not permission to invent the rest of an address.',
-      tag: 'Evidence supports the decision; it does not replace it',
-      label: 'CUSTOMER ADDRESS · WHATSAPP FLOW',
-      image: 'assets/whatsapp-confirm.webp',
-      alt: 'Wapsi WhatsApp order message showing an address field with customer details obscured',
-      caption: 'Address and confirmation message from Wapsi testing'
+      kicker: 'ADDRESS COMPLETENESS',
+      title: 'Check whether the address is usable.',
+      description: 'A broad area may still be missing the house, street or block detail a rider needs. Wapsi keeps that gap visible instead of treating the place name as a doorstep.',
+      tag: 'A familiar area name is not a complete address',
+      label: 'ADDRESS COMPLETENESS · TEST CASE',
+      image: 'assets/carousel-ai-reply.webp',
+      alt: 'Wapsi WhatsApp test message identifying missing house, street or block details in a DHA Phase 6 address',
+      caption: 'Address-completeness request from a Wapsi test order; sample data shown.'
     },
     {
       kicker: 'CUSTOMER CLARIFICATION',
       title: 'Ask for the missing piece — only when needed.',
-      description: 'If the area is known but the doorstep is unclear, Wapsi can ask for a detail or request a location pin through WhatsApp.',
-      tag: 'Location sharing is selective, not required for every order',
-      label: 'LOCATION PIN · WHATSAPP + MAP',
+      description: 'When an address stops at a broad area or tehsil, Wapsi asks for the village, goth, mohalla or doorstep detail needed to make the location actionable. A pin can be requested where useful.',
+      tag: 'Clarification is targeted, not sent to every customer',
+      label: 'RURAL ADDRESS · TEST CASE',
       image: 'assets/location-pin-flow.webp',
-      alt: 'Wapsi WhatsApp location clarification and customer map-sharing flow',
-      caption: 'Location-pin flow from Wapsi development materials; address details obscured'
+      alt: 'Wapsi WhatsApp message asking for a village, goth or mohalla after receiving only a Tehsil-level address',
+      caption: 'Rural-address clarification from a Wapsi test conversation; sample data shown.'
     },
     {
       kicker: 'RULE-BASED DECISION',
       title: 'Give the merchant a status and a reason.',
       description: 'A deterministic decision engine assigns the next state. When the evidence is not enough, the order can be flagged or sent for manual review.',
       tag: 'Rules decide. AI does not make the final call.',
-      label: 'MERCHANT REVIEW · ADDRESS VALUES REDACTED',
-      image: 'assets/dashboard-review-redacted.webp',
-      alt: 'Wapsi decision table with statuses, scores and reasons; address values redacted',
-      caption: 'Decision table from Wapsi development materials; address values obscured'
+      label: 'MERCHANT REVIEW · TEST RECORDS',
+      image: 'assets/dashboard-decisions-test.webp',
+      alt: 'Wapsi merchant decision table showing test and historical orders, statuses, risk scores and reasons',
+      caption: 'Decision table from Wapsi test and historical orders; not live merchant traffic.'
     }
   ];
   const tabs = $$('.workflow-tab');

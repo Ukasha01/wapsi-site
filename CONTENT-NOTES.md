@@ -11,7 +11,7 @@
 - No external merchants currently use Wapsi on live orders.
 
 ## Wapsi assets
-The site uses cropped product visuals from the supplied Wapsi presentation and LinkedIn carousel. Visible name/address fields in screenshots have been blurred. The dashboard view has its address column obscured. The visuals must not be described as live merchant production traffic.
+The site uses original, unblurred Wapsi screenshots from the founder-provided development/test presentations. Visible addresses and order details are sample or historical test records supplied by the founder. The screenshots must not be described as live external merchant production traffic, and the dashboard figures must not be presented as verified merchant savings or measured RTO reduction.
 
 ## WebX return analysis
 Source: *The Untold Story Behind Returned Parcels*, supplied by the founder.

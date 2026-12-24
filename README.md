@@ -24,11 +24,13 @@ The `netlify.toml` file sets the publish directory.
 
 ## Included authentic Wapsi visuals
 
-- `assets/whatsapp-confirm.webp` — WhatsApp order message from Wapsi development material; name/address details blurred.
-- `assets/location-pin-flow.webp` — Wapsi location-pin flow; address details blurred.
-- `assets/carousel-ai-reply.webp` — Wapsi customer-reply example extracted from the supplied carousel.
-- `assets/dashboard-review-redacted.webp` — Wapsi decision table screenshot; address column blurred.
-- `assets/address-query-example.webp` — address-enrichment visual from the Wapsi presentation.
+- `assets/whatsapp-confirm.webp` — original WhatsApp order-confirmation screenshot from a Wapsi test order.
+- `assets/address-query-example.webp` — original landmark-only address clarification conversation.
+- `assets/carousel-ai-reply.webp` — original address-completeness message for a test address.
+- `assets/location-pin-flow.webp` — original rural-address clarification conversation.
+- `assets/dashboard-decisions-test.webp` — original merchant decision-table screenshot from test and historical orders.
+
+The screenshots are unblurred and show sample/historical test data. They are not live external merchant traffic or evidence of measured delivery outcomes.
 - `assets/wapsi-symbol.webp` — crop of the supplied Wapsi brand artwork; no recolouring.
 
 - `assets/founder-ukasha.webp` — founder portrait supplied by the founder.
