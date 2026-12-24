@@ -89,6 +89,23 @@
   next.addEventListener('click', () => show(step + 1));
   show(0);
 
+  // Auto-advance while the journey is on screen; waits while the pointer or keyboard is on it
+  const auto = $('#auto'), journey = $('.stages').parentElement;
+  let playing = !calm, seen = false, hover = false, timer;
+  const schedule = () => {
+    clearTimeout(timer);
+    auto.textContent = playing ? 'Pause' : 'Play';
+    if (playing && seen && !hover && !box_open()) timer = setTimeout(() => { show(step + 1); schedule(); }, 4000);
+  };
+  const box_open = () => document.querySelector('.box').open;
+  auto.addEventListener('click', () => { playing = !playing; schedule(); });
+  [...tabs, prev, next].forEach(b => b.addEventListener('click', schedule));
+  $('.stages').addEventListener('pointerenter', () => { hover = true; schedule(); });
+  $('.stages').addEventListener('pointerleave', () => { hover = false; schedule(); });
+  document.querySelector('.box').addEventListener('close', schedule);
+  $('.stages').addEventListener('click', () => clearTimeout(timer));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; schedule(); }, { threshold: .4 }).observe($('.stages'));
+
   // Decision states highlight their rows in the test table
   const states = $$('.d'), rows = $$('.row-hl');
   const pick = btn => {
