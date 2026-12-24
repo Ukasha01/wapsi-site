@@ -369,3 +369,7 @@ body:has(.box[open]){overflow:hidden}
  .journey-pin .stage{min-height:0}
  .stage.on{transform:none!important}
 }
+
+.table-hint{font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.table-scroll{scrollbar-color:var(--orange) var(--line);scrollbar-width:thin}
+@media(max-width:520px){.table-hint{font-size:.78rem}.table-scroll:focus-visible{outline:3px solid var(--orange);outline-offset:3px}}
