@@ -3,7 +3,7 @@
 One-page static site (HTML, CSS, JavaScript). No build step, no dependencies, no backend.
 
 ```bash
-python3 -m http.server 8000   # preview at http://localhost:8000
+python3 -m http.server 3000   # preview at http://localhost:3000
 python3 tools/check.py        # local links, files, screenshot metadata and canonical URL
 ```
 
@@ -20,10 +20,17 @@ python3 tools/check.py        # local links, files, screenshot metadata and cano
 
 If the decision-table screenshot changes, update the row positions (`.row-hl` in `index.html`, height in `styles.css`), the `data-rows` values and the corresponding summaries in `script.js`.
 
-## Deployment
+## Review before release
 
-**Netlify:** publish directory `.`, no build command. Add `[skip netlify]` to a commit message to stop that commit using a deploy.
+Production uses [Cloudflare Workers](https://wapsi-site.ukasha-ghufran482.workers.dev/). Keep review work on a branch off current main. Obtain explicit owner approval before a production merge or deployment.
 
-**Cloudflare Pages:** connect the repository, framework preset "None", leave the build command empty, output directory `/`. `_headers` is read by both hosts.
+See [content notes](CONTENT-NOTES.md) for product claims and [the screenshot register](SCREENSHOTS.md) for image provenance. Preserve the logo, founder photo, dark theme, orange and green accents, Poppins headings and Inter body text. Prefer native CSS and JavaScript.
 
-See `CONTENT-NOTES.md` before changing any claim.
+Check Chromium at 320, 390, 768, 1024, 1366 and 1920 CSS pixels. Also try a short laptop viewport. Compare screenshots before and after.
+
+- Test the menu, anchors, skip link, keyboard focus and all contact destinations without sending messages.
+- Move the pointer and scroll the hero. Verify the header pause control and reduced motion.
+- Scroll through all six steps in both directions. Pin only when the panel fits. Verify free exit, direct selection, arrow keys, Previous, Next, Play, Pause and cancellation by user input.
+- Sample document width **during** each transition. Only the decision table should scroll sideways.
+- Check status highlights, image zoom, Escape, focus return, calculator and FAQ. Check console and request failures.
+- Disable JavaScript and confirm navigation and all stages remain readable.

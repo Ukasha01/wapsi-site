@@ -7,7 +7,9 @@
 - No external merchant uses Wapsi on live orders. No return (RTO) reduction has been proven.
 
 ## Decision engine wording
-The site says AI helps interpret and a deterministic rule engine sets the state. Keep this true in the workflows; if the AI model starts setting states, change the site.
+Lead with getting missing delivery details before dispatch. AI interprets the address and rules assign the status. Auto-Confirmed means system checks passed. Wait for customer confirmation before dispatch. The merchant decides what ships.
+
+The Karachi order and its park reply are illustrative. WhatsApp screens are separate tests. The Lahore and Kot Addu FAQ examples show how requests differ by locality. Keep original input distinct from location suggestions.
 
 ## Screenshots
 Originals from the founder's presentation; addresses and orders are test data per the founder. See `SCREENSHOTS.md`.
@@ -17,7 +19,7 @@ Originals from the founder's presentation; addresses and orders are test data pe
 
 ## WebX figures
 Source: WebX, *The Untold Story Behind Returned Parcels*, pages 5 and 8. The 25% return rate is illustrative; sample size and period are not given. The calculator (Rs 650 per return) is hypothetical.
-The owner confirmed permission to use these figures under Wapsi’s name without a public credit. Keep them illustrative. Page 5 lists 65% refused, 14% consignee unavailable and 13% bad address. The remaining 8% combines non-service area, shipper request and damage. The 27% grouping follows the supplied Wapsi carousel, slide 2. It describes the return mix and makes no prediction of avoidable returns.
+The owner confirmed permission to use these figures under Wapsi’s name without a public credit. Keep them illustrative. Page 5 lists 65% refused, 14% consignee unavailable and 13% bad address. The remaining 8% combines non-service area, shipper request and damage. The page separates address issues from availability. The 27% grouping follows the supplied Wapsi carousel, slide 2. It describes the return mix and makes no prediction of avoidable returns.
 
 ## Logo
 Cut from the founder's brand artwork with the dark background removed; not redrawn or recoloured. Replace with the original vector file when available.
