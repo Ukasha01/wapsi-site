@@ -49,6 +49,13 @@
       scene.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
     });
     hero.addEventListener('pointerleave', () => { scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
+    const journeyPanel = $('.journey-pin');
+    journeyPanel.addEventListener('pointermove', e => {
+      const r=journeyPanel.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      journeyPanel.style.setProperty('--stage-ry', (x*2.4).toFixed(2)+'deg');
+      journeyPanel.style.setProperty('--stage-rx', (-y*1.6).toFixed(2)+'deg');
+    });
+    journeyPanel.addEventListener('pointerleave',()=>{journeyPanel.style.removeProperty('--stage-rx');journeyPanel.style.removeProperty('--stage-ry');});
     const journeyTilt = $('.journey-pin');
     journeyTilt.addEventListener('pointermove', e => {
       const r = journeyTilt.getBoundingClientRect();
@@ -138,7 +145,7 @@
     if (playing && seen && !hover && !box_open()) timer = setTimeout(() => { show(step + 1); schedule(); }, 4000);
   };
   const box_open = () => document.querySelector('.box').open;
-  auto.addEventListener('click', () => { playing = !playing; schedule(); });
+  auto.addEventListener('click', () => { playing = !playing; if(playing) manualJourney=false; schedule(); });
   [...tabs, prev, next].forEach(b => b.addEventListener('click', schedule));
   $('.stages').addEventListener('pointerenter', () => { hover = true; schedule(); });
   $('.stages').addEventListener('pointerleave', () => { hover = false; schedule(); });
