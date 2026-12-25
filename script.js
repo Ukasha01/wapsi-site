@@ -188,10 +188,9 @@
     }
     if (target !== step) { pause(); show(target); }
   }
-  const desktop = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
   function measure() {
     const height = pin.offsetHeight;
-    const fits = desktop.matches && height + header.offsetHeight + 16 <= innerHeight;
+    const fits = motion.matches && height + header.offsetHeight + 16 <= innerHeight;
     inset = Math.round((innerHeight + header.offsetHeight - height) / 2);
     journey.style.setProperty('--pin-top', inset + 'px');
     journey.classList.toggle('pinned', fits);
@@ -205,14 +204,12 @@
   }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(pin);
   addEventListener('resize', measure);
-  desktop.addEventListener('change', measure);
+  motion.addEventListener('change', measure);
   measure();
 
   function play() {
     auto.textContent = 'Pause';
     timer = setTimeout(() => {
-  'use strict';
-  document.documentElement.classList.add('js');
       select(step+1);
       if (step < last) play();
     }, 4500);
